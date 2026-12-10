@@ -1,0 +1,32 @@
+name: Sync fork
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GH_PAT }}
+      - name: Allinea al repo originale
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/realbestia1/EasyProxy.git
+          git fetch upstream main
+          mkdir /tmp/mine
+          cp .github/workflows/koyeb-redeploy.yml .github/workflows/sync-fork.yml /tmp/mine/
+          git reset --hard upstream/main
+          sed -i -E 's/("enable_warp":[[:space:]]*)False/\1True/' config_store.py
+          sed -i -E 's/("warp_off_extractors":[[:space:]]*)\[[^]]*\]/\1[]/' config_store.py
+          mkdir -p .github/workflows
+          cp /tmp/mine/*.yml .github/workflows/
+          git add -A .github/workflows config_store.py
+          git diff --cached --quiet || git commit -m "Keep my workflows and WARP defaults"
+          git diff --quiet origin/main HEAD || git push --force origin main
+          grep -Eq '"enable_warp":[[:space:]]*True' config_store.py || { echo "ATTENZIONE: patch enable_warp non applicata"; exit 1; }
+          grep -Eq '"warp_off_extractors":[[:space:]]*\[\]' config_store.py || { echo "ATTENZIONE: patch warp_off_extractors non applicata"; exit 1; }

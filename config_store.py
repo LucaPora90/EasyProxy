@@ -37,7 +37,7 @@ def portable_recordings_dir(value, default=None, os_name=None):
     return text or fallback
 
 DEFAULT_CONFIG = {
-    "enable_warp": False,
+    "enable_warp": True,
     "warp_license_key": "",
     "warp_exclude_domains": [
         "strem.fun", "*.strem.fun", "torrentio.strem.fun",
@@ -74,7 +74,7 @@ DEFAULT_CONFIG = {
     # egress IPs, so keep that resolver direct. Cinejoy's gateway and its video
     # CDNs both work through WARP (the CDNs can 404 some datacenter ranges).
     # PPV and VidXgo reject WARP egress with HTTP 403; keep their resolvers direct.
-    "warp_off_extractors": ["sportsonline", "ppv", "htsport", "vidxgo"],
+    "warp_off_extractors": [],
     "proxy_off_extractors": [],
     "proxy_exclude_domains": [],
     # Force the highest video variant (no adaptive bitrate). Can be enabled per

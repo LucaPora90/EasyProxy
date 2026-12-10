@@ -1,0 +1,17 @@
+name: Koyeb nightly redeploy
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 04:00 ora italiana (inverno)
+  workflow_dispatch:       # per lanciarlo anche a mano
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger build senza cache
+        run: |
+          curl -fsS -X POST \
+            "https://app.koyeb.com/v1/services/16e26a63-9c32-4134-a8e2-a992cf6a6c5a/redeploy?use_cache=false&skip_build=false" \
+            -H "Authorization: Bearer ${{ secrets.KOYEB_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"deployment_group":"prod"}'
