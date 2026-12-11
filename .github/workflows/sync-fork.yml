@@ -19,7 +19,7 @@ jobs:
           git remote add upstream https://github.com/realbestia1/EasyProxy.git
           git fetch upstream main
           mkdir /tmp/mine
-          cp .github/workflows/koyeb-redeploy.yml .github/workflows/sync-fork.yml /tmp/mine/
+          cp .github/workflows/koyeb-redeploy.yml .github/workflows/sync-fork.yml .github/workflows/keep-alive.yml /tmp/mine/
           git reset --hard upstream/main
           sed -i -E 's/("enable_warp":[[:space:]]*)False/\1True/' config_store.py
           sed -i -E 's/("warp_off_extractors":[[:space:]]*)\[[^]]*\]/\1[]/' config_store.py
