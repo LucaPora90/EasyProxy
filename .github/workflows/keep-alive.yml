@@ -1,0 +1,11 @@
+name: Keep alive
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s -o /dev/null --max-time 60 -w "%{http_code}\n" https://nice-tanya-lucapora90-f21273aa.koyeb.app/ || true
