@@ -37,7 +37,7 @@ def portable_recordings_dir(value, default=None, os_name=None):
     return text or fallback
 
 DEFAULT_CONFIG = {
-    "enable_warp": False,
+    "enable_warp": True,
     "warp_license_key": "",
     "warp_exclude_domains": [
         "strem.fun", "*.strem.fun", "torrentio.strem.fun",
@@ -82,7 +82,7 @@ DEFAULT_CONFIG = {
     "extractor_proxies": {},
     # Sportsonline (incl. HD dyntrail players), htsport, vidxgo, dropload and
     # doodstream block/fail via WARP; PPV now works through WARP.
-    "warp_off_extractors": ["sportsonline", "htsport", "vidxgo", "dropload", "doodstream"],
+    "warp_off_extractors": [],
     "proxy_off_extractors": [],
     "proxy_exclude_domains": [],
     # Force the highest video variant (no adaptive bitrate). Can be enabled per
